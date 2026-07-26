@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How AI Job Matching Actually Works — A Plain Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f6;
+    --panel:#ffffff;
+    --ink:#10221e;
+    --ink-soft:#54655f;
+    --line:#dde7e3;
+    --accent:#0f9d78;
+    --accent-deep:#0a7a5d;
+    --tint:#e2f4ee;
+    --maxw:900px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-deep);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em}
+
+  header{padding:74px 0 40px;text-align:center}
+  .eyebrow{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);background:var(--tint);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  header h1{font-size:clamp(32px,5.4vw,50px);max-width:18ch;margin:0 auto 18px}
+  header p{color:var(--ink-soft);font-size:clamp(17px,2.1vw,20px);max-width:52ch;margin:0 auto}
+
+  section{padding:40px 0}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px}
+  .step .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#fff;background:var(--accent);width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:20px;margin-bottom:8px}
+  .step p{color:var(--ink-soft);font-size:16px}
+
+  .lead{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:24px 26px;margin:6px 0 30px;color:var(--ink-soft)}
+
+  .cta{background:linear-gradient(160deg,#0f9d78,#0a7a5d);color:#fff;border-radius:22px;padding:52px 36px;text-align:center;margin:36px 0 12px}
+  .cta h2{color:#fff;font-size:clamp(24px,3.6vw,34px);margin-bottom:12px}
+  .cta p{color:#dcf3ec;max-width:46ch;margin:0 auto 24px}
+  .btn{display:inline-block;font-family:'Space Grotesk',sans-serif;font-weight:600;background:#fff;color:var(--accent-deep);padding:14px 30px;border-radius:999px;font-size:16px}
+  .btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 22px rgba(10,122,93,.28)}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 60px;text-align:center;color:var(--ink-soft);font-size:14.5px}
+  @media(max-width:600px){.step{grid-template-columns:1fr}.step .num{margin-bottom:4px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Plain-English explainer</div>
+    <h1>How AI job matching actually works</h1>
+    <p>Not magic, not keyword search with a new coat of paint. Here is the pipeline, one step at a time.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="lead">Most job seekers have used a board that claims to &ldquo;use AI&rdquo; and returns roles that miss badly. The reason is usually that the tool matched words, not meaning. A system that works reads a CV in stages, and each stage removes a class of bad matches. This walks through <a href="https://talentprofile.net/how-it-works">how AI job matching works</a> when it is done properly.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3>Parse the CV into structured signal</h3>
+        <p>Free-text resumes are messy. The first job is turning yours into structured data: which technologies you have used, for how long, in what kind of role, and at what seniority. A good parser distinguishes a tool you listed once from one you clearly shipped with for years.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Classify the role before comparing skills</h3>
+        <p>This is the step keyword tools skip. Before any matching happens, the system decides what kind of engineer you are &mdash; frontend, backend, full-stack, data, DevOps, QA, mobile. That single classification kills a whole category of wrong matches, like sending a backend CV to a QA listing because both mention Python.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Read skills semantically, not literally</h3>
+        <p>The model needs to know that React and ReactJS are the same thing, that Postgres implies SQL, and that &ldquo;built a CI pipeline&rdquo; is a DevOps signal even without the word DevOps. Semantic reading is what separates a match engine from a search box, because it weighs what you actually did instead of counting exact strings.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h3>Score against a threshold, then filter hard</h3>
+        <p>Every open role gets a fit score. The important design choice is the threshold: rather than ranking a thousand roles and showing you the top of a bad list, a strict cutoff means you only see roles above a real bar. Fewer results, but each one is worth opening.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h3>Deliver a short list and keep learning</h3>
+        <p>The output is a small set of roles matched to your real stack, delivered without you refreshing a board. Over time, which matches you open and ignore feeds back into the scoring, so the list sharpens rather than drifting into noise.</p>
+      </div>
+    </div>
+
+    <h2 style="font-size:clamp(23px,3.4vw,30px);margin:34px 0 12px">Why the order matters</h2>
+    <p style="color:var(--ink-soft);margin-bottom:18px">The sequence &mdash; parse, classify, read, score, filter &mdash; is what makes the difference. Skip classification and you get keyword soup. Skip the threshold and you get volume dressed up as personalization. Each stage exists to remove a specific failure mode, which is why a properly built matcher returns nine good roles instead of nine hundred maybes.</p>
+    <p style="color:var(--ink-soft)">The practical payoff for a job seeker is time. The slow, demoralizing part of a search is reading near-identical listings to decide which are worth an application. A matcher that runs this pipeline does that triage for you, so your effort goes into applying and interviewing rather than sorting.</p>
+
+    <div class="cta">
+      <h2>See it run on your own CV</h2>
+      <p>Upload once and get a short list of real fits back within a day. No subscription, no card.</p>
+      <a class="btn" href="https://talentprofile.net/drop-cv">Upload your CV &mdash; free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    An independent explainer. Links point to <a href="https://talentprofile.net/">TalentProfile</a>, an AI job-matching platform for developers &middot;
+    <a href="https://talentprofile.net/jobs">Browse jobs</a> &middot;
+    <a href="https://talentprofile.net/how-it-works">How it works</a>
+  </div>
+</footer>
+
+</body>
+</html>
